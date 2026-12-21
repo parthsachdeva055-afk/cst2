@@ -1,0 +1,8 @@
+body { max-width: 600px; margin: 8vh auto; font-family: Arial, sans-serif; }
+.profile { border: 2px solid black; margin: 20px; padding: 25px; }
+h1 { font-family: Arial, sans-serif; font-size: 30px; color: darkblue; font-weight: bold; text-transform: uppercase; }
+.role { font-size: 20px; font-style: italic; letter-spacing: 2px; }
+p { font: 16px/1.8 Georgia, serif; text-align: justify; }
+.details { border: 1px dashed gray; padding: 14px; text-align: center; overflow-wrap: anywhere; }
+h2 { text-align: center; text-transform: capitalize; color: darkgreen; }
+a { text-decoration: underline; }

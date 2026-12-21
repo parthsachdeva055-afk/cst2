@@ -1,0 +1,8 @@
+* { color: #333; }
+body { max-width: 600px; margin: 8vh auto; padding: 16px; font-family: Arial, sans-serif; }
+h1, p { background-color: lightgrey; padding: 16px; border-radius: 6px; }
+#title { background-color: lightblue; }
+.event { background-color: lightyellow; padding: 16px; }
+p { color: darkgreen; }
+.name { color: blue; }
+.venue { color: red; }

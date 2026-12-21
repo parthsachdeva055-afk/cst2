@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Portfolio Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><strong>Parth Sachdeva</strong><a href="#about">About</a><a href="#work">My Work</a><a href="#contact">Contact</a></nav>
+<header>
+  <div>Welcome · I'm Parth Sachdeva</div>
+  <h1>I build websites for students and small businesses.</h1>
+  <a class="button" href="#work">Explore my work</a>
+</header>
+<h2 id="about">About me</h2>
+<p>I'm a BCA student at Chitkara University studying AI and machine learning. I enjoy building browser tools and want to make everyday tasks easier on small screens.</p>
+<h2>Services</h2>
+<div class="row">
+  <article>Web development</article><article>Interface design</article><article>Responsive layout updates</article>
+</div>
+<h2 id="work">My Work</h2>
+<div class="row">
+  <article class="project"><img src="../images/store.svg" alt="Shopfront"><h3><a href="../../Lab_03/html/index.html">Campus Store</a></h3>Search six products by category.</article>
+  <article class="project"><img src="../images/travel.svg" alt="Mountain landscape"><h3>Explore India</h3>Browse destinations and regional dishes.</article>
+  <article class="project"><img src="../images/grades.svg" alt="Marks chart"><h3><a href="../../Lab_10/html/index.html">Grade dashboard</a></h3>Check marks and semester eligibility.</article>
+</div>
+<h2>Testimonials</h2>
+<blockquote>“Customers can finally browse our catalogue on a phone.” — Neha</blockquote>
+<blockquote>“Our students can check their average in seconds.” — Arjun</blockquote>
+<h2 id="contact">Contact</h2>
+<form>
+  <label>Name <input required></label>
+  <label>Email <input type="email" required></label>
+  <label>Subject <input required></label>
+  <label>Message <textarea rows="4" required></textarea></label>
+  <button>Preview message</button>
+  <output></output>
+</form>
+<footer>© 2026 Parth Sachdeva · <a href="https://github.com/parthsachdeva055-afk">GitHub</a> · <a href="https://www.linkedin.com/">LinkedIn</a></footer>
+<script>
+document.querySelector("form").onsubmit = function (event) {
+  event.preventDefault();
+  const fields = this.querySelectorAll("input, textarea");
+  this.querySelector("output").textContent = "Preview only · " + Array.from(fields, field => field.value).join("\n");
+};
+</script>
+</body>
+</html>

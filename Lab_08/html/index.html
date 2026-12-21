@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Food Ordering and Billing System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Online Food Ordering and Billing System</h1>
+<ul></ul>
+<button onclick="order()">Place demo order</button>
+<output></output>
+<script>
+const menu = [
+  { id: 1, name: "Pizza", price: 250, available: true },
+  { id: 2, name: "Sandwich", price: 100, available: true },
+  { id: 3, name: "Lassi", price: 70, available: false },
+  { id: 4, name: "Dosa", price: 150, available: true },
+  { id: 5, name: "Thali", price: 200, available: true }
+];
+const available = menu.filter(item => item.available);
+console.log("Available", available.map(item => item.name));
+console.log("Below ₹200", menu.filter(item => item.price < 200));
+available.forEach(item => {
+  console.log(item.name, item.price);
+  const row = document.createElement("li");
+  row.textContent = `ID ${item.id} · ${item.name} · ₹${item.price}`;
+  document.querySelector("ul").append(row);
+});
+console.log("Menu value", menu.reduce((sum, item) => sum + item.price, 0));
+
+function order() {
+  const name = prompt("Customer name")?.trim();
+  if (!name) return;
+  const id = prompt("Enter the item ID from the menu");
+  if (id === null) return;
+  const item = menu.find(food => food.id === Number(id));
+  console.log("Selected item", item);
+  if (!item?.available) return alert("Choose an available item.");
+  const input = prompt("Quantity");
+  if (input === null) return;
+  const quantity = Number(input);
+  if (!Number.isInteger(quantity) || quantity <= 0 || !Number.isSafeInteger(quantity * item.price * 100)) {
+    return alert("Enter a valid positive whole quantity.");
+  }
+  const member = confirm("Are you a registered member?");
+  const customer = { name, member };
+  let coupon = null;
+  let orderId;
+  console.log(customer, coupon, orderId);
+  let total = item.price;
+  total *= quantity;
+  const rate = member && total >= 500 ? 15 : total >= 500 ? 5 : 0;
+  const discount = total * rate / 100;
+  const summary = `${name} · ${item.name} × ${quantity}
+Total ₹${total.toFixed(2)}
+Discount ₹${discount.toFixed(2)}
+Payable ₹${(total - discount).toFixed(2)}`;
+  document.querySelector("output").textContent = summary;
+  alert(summary);
+}
+</script>
+</body>
+</html>

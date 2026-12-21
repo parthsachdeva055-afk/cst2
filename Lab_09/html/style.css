@@ -1,0 +1,12 @@
+* { box-sizing: border-box; }
+body { margin: auto; max-width: 1000px; padding: 5vw; font: 16px/1.55 Arial, sans-serif; background: #f4f6fc; color: #162646; }
+h1 { line-height: 1.15; letter-spacing: -1px; }
+a { color: #294dac; }
+button, .button { display: inline-block; background: #244bbe; color: white; border: 0; padding: 12px 18px; border-radius: 8px; font: inherit; cursor: pointer; text-decoration: none; }
+button:hover, .button:hover { background: #112969; }
+input, textarea, select { padding: 10px; border: 1px solid #a4b2cc; border-radius: 6px; font: inherit; max-width: 100%; }
+input:hover, select:hover { border-color: #244bbe; }
+article, fieldset, pre { padding: 18px; background: white; border: 1px solid #dae1ed; border-radius: 12px; min-width: 0; }
+pre, output { display: block; white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 20px; font: inherit; }
+label { display: block; margin: 16px 0; }
+input { display: block; }

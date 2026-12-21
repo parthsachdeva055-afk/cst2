@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Grading System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Student Grading System</h1>
+<form>
+  <label>Student name <input type="text" id="student" required pattern=".*\S.*"></label>
+  <label>Marks out of 100 <input type="number" id="marks" min="0" max="100" step="any" required></label>
+  <button>Calculate Grade</button>
+  <output></output>
+</form>
+<script>
+function grade(marks) {
+  if (marks >= 90) return "A+";
+  else if (marks >= 80) return "A";
+  else if (marks >= 70) return "B";
+  else if (marks >= 60) return "C";
+  else if (marks >= 40) return "D";
+  else return "Fail";
+}
+const form = document.querySelector("form");
+const result = document.querySelector("output");
+form.oninput = () => result.textContent = "";
+document.querySelector("#marks").oninvalid = () => result.textContent = "Enter marks between 0 and 100.";
+form.onsubmit = event => {
+  event.preventDefault();
+  const name = document.querySelector("#student").value.trim();
+  const marks = document.querySelector("#marks").valueAsNumber;
+  result.textContent = name + " · " + marks + "/100 · Grade " + grade(marks);
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>University Student Record Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>University Student Record Management System</h1>
+<pre></pre>
+<script>
+const students = [
+  { id: 1, name: "Diya", marks: 90, attendance: 95 },
+  { id: 2, name: "Kabir", marks: 55, attendance: 78 },
+  { id: 3, name: "Aman", marks: 60, attendance: 82 },
+  { id: 4, name: "Tara", marks: 80, attendance: 89 },
+  { id: 5, name: "Rahul", marks: 45, attendance: 70 }
+];
+
+function show(label, value) {
+  console.log(label, value);
+  document.querySelector("pre").textContent += label + " · " + JSON.stringify(value, null, 2) + "\n";
+}
+
+show("Student 3", students.find(student => student.id === 3));
+show("Names", students.map(student => student.name));
+show("Marks of 60 or more", students.filter(student => student.marks >= 60));
+students.forEach(student => show(student.name, student.marks));
+const total = students.reduce((sum, student) => sum + student.marks, 0);
+show("Total", total);
+show("Average", total / students.length);
+</script>
+</body>
+</html>

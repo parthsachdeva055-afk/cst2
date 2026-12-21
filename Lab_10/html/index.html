@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Academic Performance Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Student Academic Performance Dashboard</h1>
+<form>
+  <div class="row">
+    <fieldset>
+      <legend>Student details</legend>
+      <label>Student name <input id="student" required placeholder="Full name" pattern=".*\S.*"></label>
+      <label>Student ID <input type="number" min="1" id="roll" required placeholder="Student ID"></label>
+      <label>Course
+        <select id="course" required><option>BCA</option><option>BSc</option><option>BTech</option></select>
+      </label>
+      <fieldset>
+        <legend>Gender</legend>
+        <label><input type="radio" name="gender" value="Male" required> Male</label>
+        <label><input type="radio" name="gender" value="Female"> Female</label>
+        <label><input type="radio" name="gender" value="Other"> Other</label>
+      </fieldset>
+    </fieldset>
+    <fieldset>
+      <legend>Subjects and marks</legend>
+      <p>Choose three subjects. Enter marks out of 100 for each.</p>
+      <label><input type="checkbox" value="CST" checked> CST</label>
+      <label><input type="checkbox" value="Python" checked> Python</label>
+      <label><input type="checkbox" value="Maths" checked> Maths</label>
+      <label><input type="checkbox" value="English"> English</label>
+      <div id="marks"></div>
+    </fieldset>
+  </div>
+  <button>Calculate performance</button>
+  <output id="result"></output>
+</form>
+<script>
+function grade(marks) {
+  if (marks >= 90) return "A+";
+  else if (marks >= 80) return "A";
+  else if (marks >= 70) return "B";
+  else if (marks >= 60) return "C";
+  else if (marks >= 40) return "D";
+  else return "Fail";
+}
+const form = document.querySelector("form");
+const result = document.querySelector("#result");
+const student = document.querySelector("#student");
+const subjects = document.querySelectorAll('input[type="checkbox"]');
+form.oninput = () => result.textContent = "";
+
+for (const subject of subjects) {
+  const label = document.createElement("label");
+  label.textContent = subject.value;
+  const input = document.createElement("input");
+  input.type = "number";
+  input.min = 0;
+  input.max = 100;
+  input.step = "any";
+  input.required = true;
+  input.placeholder = "0–100";
+  input.oninvalid = () => result.textContent = "Enter marks between 0 and 100.";
+  label.append(input);
+  document.querySelector("#marks").append(label);
+  subject.onchange = () => {
+    label.hidden = !subject.checked;
+    input.disabled = !subject.checked;
+  };
+  subject.onchange();
+}
+
+form.onsubmit = event => {
+  event.preventDefault();
+  const selected = Array.from(subjects).filter(subject => subject.checked);
+  const marks = Array.from(document.querySelectorAll("#marks input:enabled"), input => input.valueAsNumber);
+  if (marks.length !== 3) {
+    result.textContent = "Choose exactly three subjects.";
+    return;
+  }
+  if (!marks.every(mark => mark >= 0 && mark <= 100)) {
+    result.textContent = "Enter marks between 0 and 100.";
+    return;
+  }
+  if (!confirm("Calculate your academic performance?")) return;
+  const name = student.value.trim();
+  const id = document.querySelector("#roll").value;
+  const course = document.querySelector("#course").value;
+  const gender = form.elements.gender.value;
+  const total = marks.reduce((sum, mark) => sum + mark, 0);
+  const average = total / 3;
+  const passed = marks.every(mark => mark >= 40);
+  const eligibility = passed ? "Eligible" : "Not eligible";
+  const scores = selected.map((subject, i) => subject.value + " " + marks[i]);
+  result.textContent = `${name} · ${id} · ${course} · ${gender}
+${scores.join(" · ")}
+Total ${Number(total.toFixed(2))}/300 · Average ${average.toFixed(2)}
+Grade ${grade(average)} · ${passed ? "Pass" : "Fail"}
+${eligibility} for the next semester`;
+};
+
+alert("Welcome to the student dashboard!");
+student.value = prompt("Enter your name")?.trim() || "";
+</script>
+</body>
+</html>

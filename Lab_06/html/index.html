@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping Store Billing System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Shopping Store Billing System</h1>
+<p>Spend ₹2,000 or more for 10% off, or 20% with premium membership.</p>
+<button onclick="bill()">Calculate bill</button>
+<output></output>
+<script>
+function bill() {
+  const name = prompt("Customer name")?.trim();
+  if (!name) return;
+  const input = prompt("Purchase amount in rupees");
+  if (input === null) return;
+  if (!/^\d+(\.\d{1,2})?$/.test(input.trim())) return alert("Enter a valid amount in rupees.");
+  const amount = Number(input);
+  if (!Number.isSafeInteger(Math.round(amount * 100))) return alert("Amount too large.");
+  const premium = confirm("Are you a premium member?");
+  const memberships = ["Regular", "Premium"];
+  const customer = { name, membership: memberships[premium ? 1 : 0] };
+  let coupon = null;
+  let receiptId;
+  console.log(customer, memberships, coupon, receiptId);
+  const eligible = amount >= 2000;
+  const rate = premium && eligible ? 20 : eligible ? 10 : 0;
+  const discount = Math.round(amount * rate) / 100;
+  let payable = amount;
+  payable -= discount;
+  const summary = `${customer.name} · ${customer.membership}
+Purchase ₹${amount.toFixed(2)}
+Discount ₹${discount.toFixed(2)}
+Payable ₹${payable.toFixed(2)}`;
+  document.querySelector("output").textContent = summary;
+  alert(summary);
+}
+</script>
+</body>
+</html>
